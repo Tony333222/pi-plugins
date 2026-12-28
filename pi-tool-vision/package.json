@@ -1,0 +1,20 @@
+{
+  "name": "pi-tool-vision",
+  "displayName": "Tool Vision",
+  "version": "0.1.0",
+  "description": "Pi extension: route image understanding through any OpenAI-compatible vision model, so a text-only chat model can still see. Includes describe/OCR/locate tools, a capability probe, status and configuration.",
+  "descriptionZh": "Pi 扩展：把图片理解路由到任意 OpenAI 兼容视觉模型，让纯文本对话模型也能看图。含描述/OCR/定位工具、能力实测探针、状态与配置工具。",
+  "author": { "name": "Tony3322" },
+  "license": "MIT",
+  "keywords": ["pi-package", "vision", "ocr", "image", "multimodal"],
+  "peerDependencies": {
+    "@earendil-works/pi-coding-agent": "*",
+    "@earendil-works/pi-agent-core": "*",
+    "@earendil-works/pi-ai": "*",
+    "typebox": "*"
+  },
+  "pi": {
+    "extensions": ["./extensions/index.ts"],
+    "skills": ["./skills"]
+  }
+}

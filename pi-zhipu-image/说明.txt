@@ -1,0 +1,36 @@
+# pi-zhipu-image 插件说明（2026-12-21）
+
+## 1. 来源与目标
+- 依据《智谱生图模型资料.txt》：按官方**新版 zai-sdk** 的协议实现（`client.images.generations` → `POST {baseUrl}/images/generations`）。
+- **默认国内站端点** `https://open.bigmodel.cn/api/paas/v4`，**默认免费版模型 `cogview-3-flash`**（用户实测确认可用）。
+- 实测结论（2026-12-21）：`cogview-3-flash-ex` 两站均报"模型不存在"（已下线）；`glm-image` 免费额度不可用，需账号余额（429 余额不足）。
+- **API Key 首次使用时填入**：对话里让 Agent 调 `configure_zhipu_image` 写入本机 settings.json（也支持环境变量 ZHIPU_API_KEY，优先）。
+
+## 2. 实现要点
+- pi 原生扩展 `extensions/index.ts`，零第三方依赖（Node 内建 + 宿主 typebox/pi-ai）。
+- 与 zai-sdk 行为对齐的关键细节：
+  - `id.secret` 形式 Key 自动生成 HS256 JWT（headers 带 `sign_type: SIGN`，payload 含 api_key/exp/timestamp，3.5 分钟有效期）；纯 Bearer Key 直发。
+  - 默认端点国内站 `https://open.bigmodel.cn/api/paas/v4`；国际站可切 `https://api.z.ai/api/paas/v4`。
+  - 请求带 `x-source-channel` 头。
+- 5 个工具，全部 `executionMode: sequential`（共享 index.json）：
+  zhipu_generate_image / zhipu_list_images / zhipu_delete_image / zhipu_image_status / configure_zhipu_image
+- 图库沿用 pi-image-gen 模式：<图库目录>/<日期>/<id>-N.<ext> + index.json + gallery.html；图库目录由 settings.json 的 library 指定，本机为 `C:\Users\Tony3322\Pictures\AI生图`，与 pi-image-gen 共用同一份索引和合并画廊（记录用 provider 区分 agnes/zhipu）；`PI_ZHIPU_IMAGE_HOME` 覆盖配置目录，`PI_ZHIPU_IMAGE_LIBRARY` 覆盖图库目录。
+- 支持 signal 取消、超时控制、错误消息脱敏、Key 全程不回显原文。
+
+## 3. 校验（jiti + mock 宿主 + mock 智谱后端，临时目录，已清理）
+- 5 个工具全部注册成功，均有 execute 与 parameters ✅
+- configure → generate 全链路：JWT header/payload/签名与 SDK 算法逐位比对通过 ✅
+- 请求体正确（model/prompt/size，16:9→1440x810 映射）✅
+- 失败分支脱敏通过（错误里的 token 串被替换）✅
+- status 不泄漏明文 Key ✅；空 prompt / 未知模型 / 删除分支均正常 ✅
+
+## 4. 安装与备份
+- `pi install D:/Documents/qwen-agent/插件改造/pi-zhipu-image` 已完成，`pi list` 可见。
+- 备份：
+  - `插件改造/pi-zhipu-image/pi-zhipu-image-0.1.0.tgz`（npm pack，可分发）
+  - `插件改造/pi-zhipu-image-backup-20261221.zip`（整目录备份）
+
+## 5. 使用
+- 重启 pi 或 /reload 后，对话"用智谱画一张……"即可触发。
+- 首次使用：Agent 发现 apiKey 未配置时会向你要 Key（open.bigmodel.cn 控制台创建），调 configure_zhipu_image 保存。
+- 注意：本地包按路径加载，`插件改造/pi-zhipu-image` 目录不要删除或移动；分发用 .tgz。

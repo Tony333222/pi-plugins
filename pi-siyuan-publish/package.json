@@ -1,0 +1,20 @@
+{
+  "name": "pi-siyuan-publish",
+  "displayName": "SiYuan Publish",
+  "version": "0.1.0",
+  "description": "Pi extension: publish local Markdown files to a self-hosted SiYuan notebook via the kernel API, with multi-instance targets, duplicate-name timestamps and asset upload.",
+  "descriptionZh": "Pi 扩展：通过思源内核 API 把本地 Markdown 发布到自建思源笔记，支持多实例同时发布、重名自动加时间戳、图片资源上传。",
+  "author": { "name": "Tony3322" },
+  "license": "MIT",
+  "keywords": ["pi-package", "siyuan", "markdown", "publish", "notes"],
+  "peerDependencies": {
+    "@earendil-works/pi-coding-agent": "*",
+    "@earendil-works/pi-agent-core": "*",
+    "@earendil-works/pi-ai": "*",
+    "typebox": "*"
+  },
+  "pi": {
+    "extensions": ["./extensions/index.ts"],
+    "skills": ["./skills"]
+  }
+}

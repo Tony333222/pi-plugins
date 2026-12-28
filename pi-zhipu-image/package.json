@@ -1,0 +1,20 @@
+{
+  "name": "pi-zhipu-image",
+  "displayName": "Zhipu Image (CogView)",
+  "version": "0.2.0",
+  "description": "Pi extension: generate images with Zhipu BigModel image models (default free cogview-3-flash on the domestic endpoint; also CogView-3/3-plus/4, GLM-Image) using the new zai-sdk protocol, with a local folder gallery and history management. API key configured on first use.",
+  "descriptionZh": "Pi 扩展：按智谱新版 zai-sdk 协议调用 BigModel 生图模型（默认国内站 + 免费版 cogview-3-flash，另支持 CogView 系列与 GLM-Image），API Key 首次使用时填入，附带本地图库文件夹、HTML 画廊与历史记录管理。",
+  "author": { "name": "Tony3322" },
+  "license": "MIT",
+  "keywords": ["pi-package", "image", "generation", "zhipu", "cogview", "glm-image", "bigmodel"],
+  "peerDependencies": {
+    "@earendil-works/pi-coding-agent": "*",
+    "@earendil-works/pi-ai": "*",
+    "@earendil-works/pi-agent-core": "*",
+    "typebox": "*"
+  },
+  "pi": {
+    "extensions": ["./extensions/index.ts"],
+    "skills": ["./skills"]
+  }
+}

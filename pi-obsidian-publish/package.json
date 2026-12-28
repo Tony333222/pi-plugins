@@ -1,0 +1,18 @@
+{
+  "name": "pi-obsidian-publish",
+  "displayName": "Obsidian Publish",
+  "version": "0.1.0",
+  "description": "Pi extension: publish local Markdown files to a local Obsidian vault (default Inbox), with automatic vault detection and duplicate-name timestamps. Copy-only, never overwrites.",
+  "descriptionZh": "Pi 扩展：把本地 Markdown 文件一键发布到本地 Obsidian 笔记库（默认 Inbox 目录），自动探测笔记库，同名文件自动加时间戳，绝不覆盖。",
+  "author": { "name": "Tony3322" },
+  "license": "MIT",
+  "keywords": ["pi-package", "obsidian", "markdown", "publish", "notes"],
+  "peerDependencies": {
+    "@earendil-works/pi-coding-agent": "*",
+    "typebox": "*"
+  },
+  "pi": {
+    "extensions": ["./extensions/index.ts"],
+    "skills": ["./skills"]
+  }
+}

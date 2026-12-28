@@ -1,0 +1,20 @@
+{
+  "name": "pi-memos-publish",
+  "displayName": "Memos Publish",
+  "version": "0.1.0",
+  "description": "Pi extension: publish local Markdown files as memos on a self-hosted Memos instance, with old/new API prefix auto-detection (/api vs /api/v1) and configurable visibility.",
+  "descriptionZh": "Pi 扩展：把本地 Markdown 文件发布为自托管 Memos 备忘录，自动探测新旧 API 前缀（/api 与 /api/v1），可见性可控，只创建不覆盖。",
+  "author": { "name": "Tony3322" },
+  "license": "MIT",
+  "keywords": ["pi-package", "memos", "markdown", "publish", "notes"],
+  "peerDependencies": {
+    "@earendil-works/pi-coding-agent": "*",
+    "@earendil-works/pi-agent-core": "*",
+    "@earendil-works/pi-ai": "*",
+    "typebox": "*"
+  },
+  "pi": {
+    "extensions": ["./extensions/index.ts"],
+    "skills": ["./skills"]
+  }
+}
