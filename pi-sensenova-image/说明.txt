@@ -1,0 +1,44 @@
+pi-sensenova-image 说明
+
+一、用途
+专门使用日日新 SenseNova U1.6 Lite（model: sensenova-u1.6-lite）进行文生图与图片编辑的 pi 扩展。
+参考已安装的 pi-image-gen 结构移植，接口按 SenseNova_U1.6_Lite.md 文档实现。
+
+二、文件结构
+  extensions/index.ts            扩展入口，注册 6 个工具
+  package.json                   pi-package 清单
+  skills/sensenova-image/SKILL.md  触发与使用说明
+  README.md                      完整说明
+  说明.txt                        本文件
+
+三、注册的工具
+  sensenova_generate_image    文生图（POST /v1/images/generations）
+  sensenova_edit_image        图片编辑/参考图生图（POST /v1/images/edits，1-5 张参考图）
+  sensenova_list_images       图库历史分页 + 关键词过滤
+  sensenova_delete_image      按 id 删除记录与文件
+  sensenova_image_status      查看配置/路径/连通性（check=true 实测 /models）
+  configure_sensenova_image   写入单个配置文件
+
+四、单一配置文件
+位置：C:\Users\Tony3322\.pi\agent\sensenova-image\config.json
+字段：baseUrl / apiKey / model / size / outputFormat / responseFormat /
+      watermark / promptExtend / selfCorrection / timeoutMs / maxImagesPerCall / library
+优先级：环境变量（SENSENOVA_API_KEY、SENSENOVA_IMAGE_BASE_URL、
+        PI_SENSENOVA_IMAGE_LIBRARY）> config.json > 内置默认值
+model 固定为 sensenova-u1.6-lite，不提供切换。
+
+五、图库
+默认与 pi-image-gen、pi-zhipu-image 共用 C:\Users\Tony3322\Pictures\AI生图，
+记录带 provider=sensenova 标签，画廊 gallery.html 会显示“SenseNova”。
+
+六、已完成的验证
+1. jiti + mock 宿主加载：6 个工具全部注册成功，均为 sequential
+2. GET /v1/models：HTTP 200，返回列表含 sensenova-u1.6-lite
+3. 文生图 512x512 端到端成功（b64_json 落盘，index.json 与 gallery.html 已更新）
+4. 图片编辑（传历史 id）成功
+5. 非法尺寸 1000x1000 被校验拒绝（必须为 32 的倍数）
+6. 测试产生的 2 条图库记录已清理，图库恢复 14 条
+
+七、使用
+重启 pi 或 /reload 后，对话说“用 SenseNova 画一张……”即可触发；
+或直接说“用日日新改图/换背景”触发编辑。
